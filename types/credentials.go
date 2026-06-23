@@ -1,4 +1,4 @@
-package auth
+package types
 
 type Credentials struct {
 	ID       string `json:"id"`

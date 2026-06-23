@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"acoprof/auth"
 	"acoprof/database"
+	"acoprof/types"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -18,11 +18,11 @@ type MongoCredentialsStore struct{}
 
 var _ CredentialsStore = (*MongoCredentialsStore)(nil)
 
-func NewMongoCredentialsStore() *MongoCredentialsStore {
+func NewMongoCredentialsStore() CredentialsStore {
 	return &MongoCredentialsStore{}
 }
 
-func (m *MongoCredentialsStore) SaveCredentials(creds *auth.Credentials) error {
+func (m *MongoCredentialsStore) SaveCredentials(creds *types.Credentials) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
@@ -35,7 +35,7 @@ func (m *MongoCredentialsStore) SaveCredentials(creds *auth.Credentials) error {
 	return err
 }
 
-func (m *MongoCredentialsStore) GetCredentialsByUsernameAndPassword(username string, password string) (*auth.Credentials, error) {
+func (m *MongoCredentialsStore) GetCredentialsByUsernameAndPassword(username string, password string) (*types.Credentials, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
@@ -45,7 +45,7 @@ func (m *MongoCredentialsStore) GetCredentialsByUsernameAndPassword(username str
 	}
 
 	filter := bson.M{"username": username, "password": password}
-	var creds auth.Credentials
+	var creds types.Credentials
 	if err := db.Collection(credentialsCollection).FindOne(ctx, filter).Decode(&creds); err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
 			return nil, nil

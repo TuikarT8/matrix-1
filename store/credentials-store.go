@@ -1,8 +1,10 @@
 package store
 
-import "acoprof/auth"
+import (
+	"acoprof/types"
+)
 
 type CredentialsStore interface {
-	SaveCredentials(creds *auth.Credentials) error
-	GetCredentialsByUsernameAndPassword(username string, password string) (*auth.Credentials, error)
+	SaveCredentials(creds *types.Credentials) error
+	GetCredentialsByUsernameAndPassword(username string, password string) (*types.Credentials, error)
 }
