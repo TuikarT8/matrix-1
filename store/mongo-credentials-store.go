@@ -14,15 +14,11 @@ import (
 
 const credentialsCollection = "credentials"
 
-type MongoCredentialsStore struct{}
+type MongoBasedCredentialsStore struct{}
 
-var _ CredentialsStore = (*MongoCredentialsStore)(nil)
+var _ CredentialsStore = (*MongoBasedCredentialsStore)(nil)
 
-func NewMongoCredentialsStore() CredentialsStore {
-	return &MongoCredentialsStore{}
-}
-
-func (m *MongoCredentialsStore) SaveCredentials(creds *types.Credentials) error {
+func (m *MongoBasedCredentialsStore) SaveCredentials(creds *types.Credentials) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
@@ -35,7 +31,7 @@ func (m *MongoCredentialsStore) SaveCredentials(creds *types.Credentials) error 
 	return err
 }
 
-func (m *MongoCredentialsStore) GetCredentialsByUsernameAndPassword(username string, password string) (*types.Credentials, error) {
+func (m *MongoBasedCredentialsStore) GetCredentialsByUsernameAndPassword(username string, password string) (*types.Credentials, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 

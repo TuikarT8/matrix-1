@@ -15,9 +15,9 @@ type CredentialsBasedAuthenticator struct {
 	password string
 }
 
-func NewCredentialsBasedAuthenticator() *CredentialsBasedAuthenticator {
+func NewCredentialsBasedAuthenticator() Authenticator {
 	return &CredentialsBasedAuthenticator{
-		store: store.NewMongoCredentialsStore(),
+		store: store.NewCredentialsStore(),
 	}
 }
 
